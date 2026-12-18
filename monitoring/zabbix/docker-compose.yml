@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: zabbix
-      POSTGRES_PASSWORD: zabbixpass
+      POSTGRES_PASSWORD: "${ZABBIX_DB_PASSWORD:?Set ZABBIX_DB_PASSWORD in .env}"
       POSTGRES_DB: zabbix
     volumes:
       - postgres-data:/var/lib/postgresql/data
@@ -21,7 +21,7 @@ services:
     environment:
       DB_SERVER_HOST: postgres
       POSTGRES_USER: zabbix
-      POSTGRES_PASSWORD: zabbixpass
+      POSTGRES_PASSWORD: "${ZABBIX_DB_PASSWORD:?Set ZABBIX_DB_PASSWORD in .env}"
       POSTGRES_DB: zabbix
     ports:
       - "10051:10051"
@@ -37,7 +37,7 @@ services:
     environment:
       DB_SERVER_HOST: postgres
       POSTGRES_USER: zabbix
-      POSTGRES_PASSWORD: zabbixpass
+      POSTGRES_PASSWORD: "${ZABBIX_DB_PASSWORD:?Set ZABBIX_DB_PASSWORD in .env}"
       POSTGRES_DB: zabbix
       ZBX_SERVER_HOST: zabbix-server
       PHP_TZ: Europe/Istanbul

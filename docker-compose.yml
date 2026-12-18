@@ -7,9 +7,9 @@ services:
       - "9091:9090"
     environment:
       DB_HOST: my-service-db
-      POSTGRES_DB: myservice
-      POSTGRES_USER: myuser
-      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: "${POSTGRES_DB:-myservice}"
+      POSTGRES_USER: "${POSTGRES_USER:-myuser}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
     depends_on:
       db:
         condition: service_healthy
@@ -20,13 +20,13 @@ services:
     image: postgres:16
     container_name: my-service-db
     environment:
-      POSTGRES_DB: myservice
-      POSTGRES_USER: myuser
-      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: "${POSTGRES_DB:-myservice}"
+      POSTGRES_USER: "${POSTGRES_USER:-myuser}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U myuser -d myservice"]
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
       retries: 5

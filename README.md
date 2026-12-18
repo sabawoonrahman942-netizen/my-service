@@ -27,6 +27,8 @@ Docker ve Docker Compose kurulu olmalıdır.
 ```bash
 git clone https://github.com/sabawoonrahman942-netizen/my-service.git
 cd my-service
+cp .env.example .env
+# .env dosyasını açın ve POSTGRES_PASSWORD alanına kendi güçlü parolanızı yazın.
 docker compose up -d --build
 docker compose logs -f app
 ```
@@ -46,6 +48,8 @@ Zabbix için ayrı bir örnek yapılandırma `monitoring/zabbix` dizinindedir. �
 
 ```bash
 cd monitoring/zabbix
+cp .env.example .env
+# .env dosyasında ZABBIX_DB_PASSWORD değerini belirleyin.
 docker compose up -d
 ```
 
@@ -53,4 +57,4 @@ Web arayüzü 8082 portundan açılır. Servis izleme hedefi ve ağ bağlantıs�
 
 ## Sınırlar ve güvenlik
 
-Bu eğitim amaçlı bir DevOps demosudur. Servis başlangıçta veritabanı bağlantısını kontrol eder; kalıcı bir API veri modeli veya otomatik sağlık denetimi içermez. Compose içindeki örnek veritabanı kimlik bilgileri gerçek ortamda değiştirilmelidir. HTTP sunucusu ve Zabbix yapılandırması doğrudan internete açılmamalıdır.
+Bu eğitim amaçlı bir DevOps demosudur. Servis başlangıçta veritabanı bağlantısını kontrol eder; kalıcı bir API veri modeli veya otomatik sağlık denetimi içermez. Parola yalnızca yerel .env dosyasından veya ortam değişkeninden okunur; boş parola ile Compose çalışmaz. .env dosyaları ve yerel gizli dosyalar Git'e eklenmemelidir. Mevcut bir PostgreSQL volume'u kullanıyorsanız ortam değişkenini değiştirmek veritabanındaki mevcut parolayı otomatik değiştirmez; önce mevcut veritabanını yedekleyin ve parolayı uygun şekilde güncelleyin. Volume silmeyin. HTTP sunucusu ve Zabbix yapılandırması doğrudan internete açılmamalıdır.

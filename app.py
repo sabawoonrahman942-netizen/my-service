@@ -5,10 +5,13 @@ import psycopg2
 DB_HOST = os.getenv("DB_HOST", "my-service-db")
 DB_NAME = os.getenv("POSTGRES_DB", "myservice")
 DB_USER = os.getenv("POSTGRES_USER", "myuser")
-DB_PASSWORD = os.getenv("POSTGRES_PASSWORD", "mypassword")
+DB_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 
 
 def check_database():
+    if not DB_PASSWORD:
+        raise RuntimeError("POSTGRES_PASSWORD ortam değişkenini tanımlayın.")
+
     try:
         conn = psycopg2.connect(
             host=DB_HOST,

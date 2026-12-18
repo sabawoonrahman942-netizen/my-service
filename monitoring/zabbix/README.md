@@ -12,6 +12,17 @@ This project uses Zabbix to monitor the application and the server.
 - PostgreSQL
 - Docker Compose
 
+## Setup
+
+Copy `.env.example` to `.env` in this directory and set `ZABBIX_DB_PASSWORD` to a strong, unique local password. Keep the `.env` file out of Git.
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+For an existing PostgreSQL data volume, changing the environment variable does not rotate the existing database password. Back up and update that password before restarting; do not delete the volume.
+
 ## Monitoring
 
 The following metrics are monitored:
